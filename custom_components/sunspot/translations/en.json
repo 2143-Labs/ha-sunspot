@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sunspot",
+        "description": "Home Assistant passes your collars' sealed messages to this server and brings back its answers. It cannot read them.",
+        "data": {
+          "server": "Server"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an address that starts with https:// or http://.",
+      "cannot_connect": "No Sunspot server answered at this address."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_sent": {
+        "name": "Last sent to Sunspot"
+      }
+    }
+  }
+}
