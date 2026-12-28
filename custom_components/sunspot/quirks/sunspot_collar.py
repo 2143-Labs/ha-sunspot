@@ -54,6 +54,7 @@ class SunspotCluster(CustomCluster):
         link_quality: Final = _attribute(0x0012, t.uint8_t, "rp")
         pan_id: Final = _attribute(0x0013, t.uint16_t, "rp")
         outbox: Final = _attribute(0x0100, t.LVBytes, "rp")
+        trace: Final = _attribute(0x0101, t.LVBytes, "rp")
 
     class ServerCommandDefs(BaseCommandDefs):
         """The way back for our server's reply."""
@@ -73,6 +74,8 @@ class SunspotCluster(CustomCluster):
         # Hex, because Home Assistant stores events as JSON.
         if event.attribute_id == self.AttributeDefs.outbox.id and event.value:
             self.listener_event(ZHA_SEND_EVENT, "outbox", {"message": bytes(event.value).hex()})
+        elif event.attribute_id == self.AttributeDefs.trace.id and event.value:
+            self.listener_event(ZHA_SEND_EVENT, "trace", {"piece": bytes(event.value).hex()})
 
 
 def _names(attribute: str, name: str) -> dict:
@@ -128,3 +131,11 @@ collar.sensor(
     fallback_name="Chip temperature",
 )
 collar.add_to_registry()
+
+base = QuirkBuilder("2143 Labs", "sunspot-base").replaces(SunspotCluster, endpoint_id=ENDPOINT)
+# Only the network readings: the base has no collar settings, and its messages
+# arrive through the same outbox event. ZHA's own switch comes from endpoint 1.
+_sensor(base, "channel", "Zigbee channel")
+_sensor(base, "link_quality", "Zigbee link quality")
+_sensor(base, "pan_id", "Zigbee network", attribute_converter=lambda value: f"0x{value:04x}")
+base.add_to_registry()

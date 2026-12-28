@@ -3,12 +3,12 @@
   "name": "Sunspot",
   "codeowners": ["@John2143"],
   "config_flow": true,
-  "dependencies": ["zha"],
+  "after_dependencies": ["zha", "matter"],
   "documentation": "https://github.com/2143-Labs/ha-sunspot",
   "integration_type": "service",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/2143-Labs/ha-sunspot/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.3.0"
 }

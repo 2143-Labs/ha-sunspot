@@ -14,10 +14,89 @@
       "cannot_connect": "No Sunspot server answered at this address."
     }
   },
+  "config_subentries": {
+    "family": {
+      "entry_type": "Family",
+      "initiate_flow": {
+        "user": "Show my collars in Home Assistant"
+      },
+      "step": {
+        "user": {
+          "title": "Show my collars in Home Assistant",
+          "description": "In Sunspot, open your family page and make a Home Assistant code. Home Assistant reads your collars' newest position and when they were last heard, and each base station's last heard time and radio. For the first linked family (or the family you pick in Options), Home Assistant also sends its own packet history to that family's Sunspot account — Zigbee network details, signal readings, Home Assistant name and instance ID, and connection round trips. The packet log sent to that family's Sunspot account contains the identity, message type, counter, size and time of every collar and base station this Home Assistant relays, including those of other families. Home Assistant sends its web address only if you turn that switch on in Options.",
+          "data": {
+            "address": "Sunspot app address",
+            "code": "Code"
+          },
+          "data_description": {
+            "address": "Usually https://app.sunspot.pet. Use http:// only for localhost or a private address.",
+            "code": "8 characters. Spaces and hyphens are fine."
+          }
+        },
+        "reconfigure": {
+          "title": "Link this family again",
+          "description": "In Sunspot, open your family page and make a new Home Assistant code.",
+          "data": {
+            "address": "Sunspot app address",
+            "code": "Code"
+          },
+          "data_description": {
+            "address": "Usually https://app.sunspot.pet. Use http:// only for localhost or a private address.",
+            "code": "8 characters. Spaces and hyphens are fine."
+          }
+        }
+      },
+      "error": {
+        "invalid_url": "Enter a full address, such as https://app.sunspot.pet.",
+        "https_required": "Use https:// for this address. http:// is allowed only for localhost and private addresses.",
+        "wrong_code": "That code is wrong or has already been used. Make a new code in Sunspot.",
+        "too_many_tries": "Too many tries. Wait a minute and try again.",
+        "cannot_connect": "Could not reach Sunspot at this address.",
+        "already_linked": "This family is already shown in Home Assistant."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Packet history",
+        "description": "{address_note}",
+        "data": {
+          "owner": "Family",
+          "send_address": "Send this Home Assistant's address to Sunspot"
+        },
+        "data_description": {
+          "owner": "Packet history for this Home Assistant is recorded for this family. Choose None to stop recording and clear stored records."
+        }
+      }
+    },
+    "abort": {
+      "no_families": "Link a family first to configure packet history."
+    }
+  },
+  "issues": {
+    "link_stopped": {
+      "title": "Link this family again",
+      "description": "Home Assistant can no longer read {family}'s collars and base stations. Open the Sunspot app, make a new Home Assistant code on the family page, and link this family again."
+    }
+  },
   "entity": {
     "sensor": {
       "last_sent": {
         "name": "Last sent to Sunspot"
+      },
+      "last_heard": {
+        "name": "Last heard"
+      }
+    },
+    "binary_sensor": {
+      "radio_problem": {
+        "name": "Radio problem"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Location"
       }
     }
   }
